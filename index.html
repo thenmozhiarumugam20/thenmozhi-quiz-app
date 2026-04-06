@@ -1,0 +1,483 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Frontend Development Quiz</title>
+
+    <!-- React CDN -->
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <style>
+      /* BODY */
+
+      body {
+        font-family: Arial;
+        background: linear-gradient(120deg, #f1f2f3, #6dd5fa);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        color: #33051a;
+      }
+
+      /* LOGO */
+
+      .logo {
+        font-size: 32px;
+        font-weight: bold;
+        color: rgb(10, 9, 9);
+        margin: 20px;
+        animation: glow infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px rgb(172, 164, 164);
+        }
+        to {
+          text-shadow: 0 0 20px rgb(255, 115, 0);
+        }
+      }
+
+      /* BUTTON */
+
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 5px;
+        background: #942071;
+        color: white;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #16a085;
+      }
+
+      /* FORM */
+
+      form {
+        background: rgb(213, 215, 216);
+        padding: 20px;
+        width: 400px;
+        margin: auto;
+        border-radius: 10px;
+      }
+
+      input,
+      select {
+        width: 90%;
+        padding: 8px;
+        margin: 5px;
+      }
+
+      /* QUIZ */
+
+      .quizBox {
+        background: white;
+        width: 80%;
+        margin: auto;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: left;
+      }
+
+      .question {
+        font-weight: bold;
+        margin-top: 15px;
+      }
+
+      .options {
+        margin-left: 20px;
+      }
+
+      .options label {
+        display: block;
+        margin: 5px 0;
+      }
+
+      /* CERTIFICATE */
+
+      .certificate {
+        width: 700px;
+        margin: auto;
+        background: white;
+        padding: 40px;
+        border: 10px solid rgb(218, 78, 23);
+        border-radius: 10px;
+      }
+
+      .certTitle {
+        font-size: 35px;
+        font-weight: bold;
+        color: #2c3e50;
+      }
+
+      /* TABLE */
+
+      table {
+        width: 80%;
+        margin: auto;
+        background: white;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid black;
+      }
+
+      th {
+        background: #2c3e50;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      const questions = [
+        {
+          q: "Which tag is used to create a hyperlink?",
+          a: ["<link>", "<a>", "<href>", "<hyper>"],
+          c: 0,
+        },
+
+        {
+          q: "CSS is used for?",
+          a: ["Styling", "Programming", "Database", "Server"],
+          c: 0,
+        },
+
+        {
+          q: "Which symbol is used to end a javascript statement?",
+          a: [":", ";", ".", "!"],
+          b: 2,
+        },
+
+        {
+          q: "React is developed by?",
+          a: ["Google", "Facebook", "Microsoft", "Apple"],
+          c: 1,
+        },
+
+        { q: "HTML file extension?", a: [".ht", ".html", ".h", ".xml"], c: 1 },
+
+        {
+          q: "CSS property for color?",
+          a: ["font", "text", "color", "background"],
+          c: 2,
+        },
+
+        {
+          q: "JavaScript used for?",
+          a: ["Dynamic pages", "Cooking", "Hardware", "Networking"],
+          c: 0,
+        },
+
+        {
+          q: "React is a?",
+          a: ["Library", "Language", "Database", "Server"],
+          c: 0,
+        },
+
+        { q: "Which tag for link?", a: ["a", "link", "href", "p"], c: 0 },
+
+        { q: "Which tag for image?", a: ["img", "src", "image", "pic"], c: 0 },
+
+        {
+          q: "CSS stands for?",
+          a: [
+            "Cascading Style Sheets",
+            "Computer Style",
+            "Creative Style",
+            "Color Sheet",
+          ],
+          c: 0,
+        },
+
+        {
+          q: "JavaScript variable keyword?",
+          a: ["var", "int", "string", "define"],
+          c: 0,
+        },
+
+        {
+          q: "React uses?",
+          a: ["Components", "Tables", "Database", "Compiler"],
+          c: 0,
+        },
+
+        { q: "HTML heading tag?", a: ["h1", "head", "heading", "title"], c: 0 },
+
+        { q: "Which for list?", a: ["ul", "table", "div", "style"], c: 0 },
+
+        {
+          q: "JS function keyword?",
+          a: ["function", "fun", "define", "method"],
+          c: 0,
+        },
+
+        {
+          q: "React DOM used for?",
+          a: ["Rendering UI", "Database", "Server", "Security"],
+          c: 0,
+        },
+
+        {
+          q: "CSS layout system?",
+          a: ["Flexbox", "Text", "Print", "Style"],
+          c: 0,
+        },
+
+        {
+          q: "Which is JS framework?",
+          a: ["React", "HTML", "CSS", "SQL"],
+          c: 0,
+        },
+
+        {
+          q: "HTML used for?",
+          a: ["Structure", "Design", "Server", "Database"],
+          c: 0,
+        },
+      ];
+
+      function App() {
+        const [page, setPage] = useState("home");
+        const [user, setUser] = useState({});
+        const [participants, setParticipants] = useState([]);
+        const [answers, setAnswers] = useState(Array(20).fill(null));
+        const [score, setScore] = useState(0);
+
+        /* HOME PAGE */
+
+        if (page == "home")
+          return (
+            <div>
+              <div className="logo"> 📑Frontend Development Quiz</div>
+              <br />
+              <br />
+
+              <h2> 🙌Welcome to Online Quiz</h2>
+
+              <button onClick={() => setPage("register")}>Start Quiz</button>
+
+              <button onClick={() => setPage("participants")}>
+                Participants List
+              </button>
+
+              <button onClick={() => setPage("certificate")}>
+                📩 Download Certificate
+              </button>
+            </div>
+          );
+
+        /* REGISTRATION */
+
+        if (page == "register")
+          return (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setParticipants([...participants, user]);
+                setPage("quiz");
+              }}
+            >
+              <h2>Registration</h2>
+
+              <input
+                placeholder="Name"
+                required
+                onChange={(e) => setUser({ ...user, name: e.target.value })}
+              />
+
+              <input
+                placeholder="Register No"
+                required
+                onChange={(e) => setUser({ ...user, reg: e.target.value })}
+              />
+
+              <select
+                required
+                onChange={(e) => setUser({ ...user, degree: e.target.value })}
+              >
+                <option>Select Degree</option>
+                <option>BCA</option>
+                <option>BSC CS</option>
+                <option>BSC IT</option>
+                <option>BSC AI&ML</option>
+              </select>
+
+              <input
+                placeholder="College"
+                onChange={(e) => setUser({ ...user, college: e.target.value })}
+              />
+
+              <input
+                placeholder="University"
+                onChange={(e) =>
+                  setUser({ ...user, university: e.target.value })
+                }
+              />
+
+              <input
+                placeholder="District"
+                onChange={(e) => setUser({ ...user, district: e.target.value })}
+              />
+
+              <input
+                placeholder="State"
+                onChange={(e) => setUser({ ...user, state: e.target.value })}
+              />
+
+              <br />
+
+              <button type="submit">Submit 👈🏻</button>
+            </form>
+          );
+
+        /* QUIZ */
+
+        if (page == "quiz")
+          return (
+            <div className="quizBox">
+              <h2>Frontend Quiz (20 Questions)</h2>
+
+              {questions.map((q, i) => (
+                <div key={i}>
+                  <p className="question">
+                    {i + 1}. {q.q}
+                  </p>
+
+                  <div className="options">
+                    {q.a.map((opt, index) => (
+                      <label key={index}>
+                        <input
+                          type="radio"
+                          name={"q" + i}
+                          required
+                          onChange={() => {
+                            let newAns = [...answers];
+                            newAns[i] = index;
+                            setAnswers(newAns);
+                          }}
+                        />
+
+                        {opt}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+              <button
+                onClick={() => {
+                  let s = 0;
+
+                  questions.forEach((q, i) => {
+                    if (answers[i] === q.c) {
+                      s++;
+                    }
+                  });
+
+                  setScore(s);
+                  setPage("success");
+                }}
+              >
+                Submit Quiz👈🏻
+              </button>
+            </div>
+          );
+
+        /* SUCCESS */
+
+        if (page == "success")
+          return (
+            <div>
+              <h2>Quiz Submitted Successfully 👏🎉</h2>
+
+              <h3>Your Score: {score} / 20</h3>
+
+              <button onClick={() => setPage("home")}>Return Home</button>
+
+              <button onClick={() => setPage("certificate")}>
+                Get Certificate
+              </button>
+            </div>
+          );
+
+        /* CERTIFICATE */
+
+        if (page == "certificate")
+          return (
+            <div>
+              <h2> 📩Certificate Download</h2>
+
+              <div className="certificate">
+                <div className="certTitle">Certificate of Participation</div>
+
+                <p>This certificate is proudly presented to</p>
+
+                <h2>{user.name}</h2>
+
+                <p>For successfully participating in</p>
+
+                <h3>Frontend Development Online Quiz</h3>
+
+                <p>Congratulations 👏</p>
+              </div>
+
+              <br />
+
+              <button onClick={() => window.print()}>
+                Download Certificate
+              </button>
+
+              <button onClick={() => setPage("home")}>Home</button>
+            </div>
+          );
+
+        /* PARTICIPANTS */
+
+        if (page == "participants")
+          return (
+            <div>
+              <h2>Participants List</h2>
+
+              <table>
+                <tr>
+                  <th>Name</th>
+                  <th>Register No</th>
+                  <th>Degree</th>
+                  <th>College</th>
+                </tr>
+
+                {participants.map((p, i) => (
+                  <tr key={i}>
+                    <td>{p.name}</td>
+                    <td>{p.reg}</td>
+                    <td>{p.degree}</td>
+                    <td>{p.college}</td>
+                  </tr>
+                ))}
+              </table>
+
+              <br />
+
+              <button onClick={() => setPage("home")}>Home</button>
+            </div>
+          );
+      }
+
+      ReactDOM.render(<App />, document.getElementById("root"));
+    </script>
+  </body>
+</html>
